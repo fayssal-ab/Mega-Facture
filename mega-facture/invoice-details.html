@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل الفاتورة - Mega Facture</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-gray-50">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-gradient-to-b from-purple-900 to-purple-800 text-white">
+            <div class="p-6">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="w-10 h-10 bg-yellow-400 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-purple-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                    </div>
+                    <span class="text-xl font-bold">Mega Facture</span>
+                </div>
+
+                <nav class="space-y-2">
+                    <a href="dashboard.html" class="flex items-center gap-3 p-3 hover:bg-white hover:bg-opacity-10 rounded-lg transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                        <span>لوحة التحكم</span>
+                    </a>
+
+                    <a href="invoice-create.html" class="flex items-center gap-3 p-3 hover:bg-white hover:bg-opacity-10 rounded-lg transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        <span>إنشاء فاتورة</span>
+                    </a>
+
+                    <a href="invoices.html" class="flex items-center gap-3 p-3 hover:bg-white hover:bg-opacity-10 rounded-lg transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        <span>الفواتير</span>
+                    </a>
+
+                    <a href="items.html" class="flex items-center gap-3 p-3 hover:bg-white hover:bg-opacity-10 rounded-lg transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                        </svg>
+                        <span>إدارة العناصر</span>
+                    </a>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-auto">
+            <header class="bg-white shadow-sm p-6 flex items-center justify-between">
+                <h1 class="text-3xl font-bold text-gray-800">تفاصيل الفاتورة</h1>
+                <div class="flex gap-3">
+                    <button class="bg-yellow-400 text-purple-900 px-6 py-2 rounded-lg font-semibold hover:bg-yellow-300 transition flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                        </svg>
+                        حفظ كـ PDF
+                    </button>
+                    <button class="bg-blue-500 text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-600 transition">
+                        تعديل
+                    </button>
+                    <button class="bg-red-500 text-white px-6 py-2 rounded-lg font-semibold hover:bg-red-600 transition">
+                        حذف
+                    </button>
+                </div>
+            </header>
+
+            <div class="p-6">
+                <div class="bg-white rounded-xl shadow-lg p-8 max-w-4xl mx-auto">
+                    <!-- Invoice Header -->
+                    <div class="border-b-4 border-yellow-400 pb-6 mb-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h2 class="text-3xl font-bold text-purple-900 mb-2">Mega Facture</h2>
+                                <p class="text-gray-600">نظام إدارة الفواتير</p>
+                            </div>
+                            <div class="text-left">
+                                <p class="text-2xl font-bold text-gray-800">رقم الفاتورة: 17603653</p>
+                                <p class="text-gray-600 mt-2">التاريخ: 2025/10/13</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Client Info -->
+                    <div class="grid md:grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <h3 class="font-bold text-lg text-gray-800 mb-3">معلومات العميل</h3>
+                            <p class="text-gray-700"><span class="font-semibold">اسم العميل:</span> hatim1</p>
+                            <p class="text-gray-700"><span class="font-semibold">رقم الهاتف:</span> 06000000</p>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-gray-800 mb-3">معلومات الفاتورة</h3>
+                            <p class="text-gray-700"><span class="font-semibold">المجموع الكلي:</span> <span class="text-yellow-600">1350.00 درهم</span></p>
+                            <p class="text-gray-700"><span class="font-semibold">المبلغ المدفوع:</span> <span class="text-green-600">1350.00 درهم</span></p>
+                            <p class="text-gray-700"><span class="font-semibold">المبلغ المتبقي:</span> <span class="text-red-600">0.00 درهم</span></p>
+                            <p class="text-gray-700"><span class="font-semibold">حالة الدفع:</span> مدفوع بالكامل</p>
+                            <p class="text-gray-700"><span class="font-semibold">عدد العناصر:</span> 2</p>
+                        </div>
+                    </div>
+
+                    <!-- Items Table -->
+                    <div class="mb-8">
+                        <h3 class="font-bold text-lg text-gray-800 mb-4">العناصر</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead class="bg-gray-100">
+                                    <tr>
+                                        <th class="text-right py-3 px-4 font-semibold text-gray-700">الوصف</th>
+                                        <th class="text-right py-3 px-4 font-semibold text-gray-700">الكمية</th>
+                                        <th class="text-right py-3 px-4 font-semibold text-gray-700">السعر</th>
+                                        <th class="text-right py-3 px-4 font-semibold text-gray-700">المجموع</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b">
+                                        <td class="py-3 px-4">item1</td>
+                                        <td class="py-3 px-4">4</td>
+                                        <td class="py-3 px-4">90.00 درهم</td>
+                                        <td class="py-3 px-4 font-bold">360.00 درهم</td>
+                                    </tr>
+                                    <tr class="border-b">
+                                        <td class="py-3 px-4">item2</td>
+                                        <td class="py-3 px-4">9</td>
+                                        <td class="py-3 px-4">110.00 درهم</td>
+                                        <td class="py-3 px-4 font-bold">990.00 درهم</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Total Section -->
+                    <div class="bg-gradient-to-br from-yellow-400 to-yellow-500 rounded-lg p-6">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-2xl font-bold text-purple-900">المجموع الكلي:</h3>
+                            <p class="text-3xl font-bold text-purple-900">1350.00 درهم</p>
+                        </div>
+                    </div>
+
+                    <!-- Footer -->
+                    <div class="mt-8 text-center text-gray-600 border-t pt-6">
+                        <p>Mega Facture - نظام إدارة الفواتير الاحترافي</p>
+                        <p class="text-sm mt-2">شكراً لتعاملكم معنا</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/invoices.js"></script>
+</body>
+</html>

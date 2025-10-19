@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mega Facture - نظام إدارة الفواتير</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap');
+        
+        * {
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(to bottom, #f3f4f6 0%, #e5e7eb 100%);
+        }
+        
+        .invoice-card {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .pulse-btn {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Top Bar -->
+    <div class="bg-white shadow-sm">
+        <div class="container mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="dashboard.html" class="bg-yellow-400 text-purple-900 px-6 py-2 rounded-lg font-bold hover:bg-yellow-300 transition">
+                الدخول للنظام
+            </a>
+            
+            <div class="flex items-center gap-3">
+                <span class="text-2xl font-bold text-gray-800">Mega Facture</span>
+                <div class="w-10 h-10 bg-yellow-400 rounded-lg flex items-center justify-center">
+                    <svg class="w-6 h-6 text-purple-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-6 py-12">
+        <div class="max-w-2xl mx-auto">
+            <!-- Try For Free Button (Top Right) -->
+            <div class="flex justify-start mb-8">
+                <a href="dashboard.html" class="bg-yellow-400 text-purple-900 px-8 py-3 rounded-full font-bold hover:bg-yellow-300 transition pulse-btn shadow-lg">
+                    جرب مجاناً
+                </a>
+            </div>
+
+            <!-- Invoice Card -->
+            <div class="invoice-card p-8 fade-in">
+                <!-- Badge -->
+                <div class="flex justify-start mb-6">
+                    <span class="bg-purple-700 text-white px-6 py-2 rounded-full font-semibold text-lg">
+                        مدفوع
+                    </span>
+                </div>
+
+                <!-- Invoice Details -->
+                <div class="space-y-4 text-purple-900">
+                    <h2 class="text-3xl font-bold text-center mb-6">فاتورة رقم #1234</h2>
+                    
+                    <div class="text-right text-xl">
+                        <p class="mb-2">
+                            <span class="font-semibold">العميل:</span> شركة المستقبل
+                        </p>
+                        <p class="mb-2">
+                            <span class="font-semibold">التاريخ:</span> 2025/10/13
+                        </p>
+                    </div>
+
+                    <div class="border-t-2 border-purple-900 border-opacity-20 my-6 pt-6">
+                        <p class="text-4xl font-bold text-center">
+                            1,350.00 درهم
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Items List -->
+            <div class="mt-8 space-y-4">
+                <div class="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition flex items-center justify-between">
+                    <span class="text-xl font-semibold text-gray-800">360.00 درهم</span>
+                    <span class="text-xl font-semibold text-gray-800">item1</span>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition flex items-center justify-between">
+                    <span class="text-xl font-semibold text-gray-800">990.00 درهم</span>
+                    <span class="text-xl font-semibold text-gray-800">item2</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="container mx-auto px-6 py-12">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-center text-gray-800 mb-12">مميزات النظام</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-white rounded-xl p-8 shadow-lg hover:shadow-xl transition transform hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-purple-100 rounded-lg flex items-center justify-center mb-6 mx-auto">
+                        <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">إنشاء الفواتير</h3>
+                    <p class="text-gray-600 text-center">أنشئ فواتير احترافية في ثوانٍ مع قوالب قابلة للتخصيص</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-white rounded-xl p-8 shadow-lg hover:shadow-xl transition transform hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-lg flex items-center justify-center mb-6 mx-auto">
+                        <svg class="w-8 h-8 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">لوحة التحكم</h3>
+                    <p class="text-gray-600 text-center">راقب أداء عملك مع إحصائيات مفصلة وتقارير شاملة</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-white rounded-xl p-8 shadow-lg hover:shadow-xl transition transform hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-green-100 rounded-lg flex items-center justify-center mb-6 mx-auto">
+                        <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">إدارة المدفوعات</h3>
+                    <p class="text-gray-600 text-center">تتبع المدفوعات والمبالغ المستحقة بسهولة تامة</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="bg-gradient-to-r from-purple-900 to-purple-700 py-16 mt-12">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold text-white mb-6">جاهز للبدء؟</h2>
+            <p class="text-xl text-white opacity-90 mb-8">انضم إلى آلاف الشركات التي تثق بنظام Mega Facture</p>
+            <a href="dashboard.html" class="inline-block bg-yellow-400 text-purple-900 px-12 py-4 rounded-lg font-bold text-xl hover:bg-yellow-300 transition pulse-btn shadow-xl">
+                ابدأ تجربتك المجانية الآن
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8 mt-12">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex items-center justify-center gap-3 mb-4">
+                <div class="w-10 h-10 bg-yellow-400 rounded-lg flex items-center justify-center">
+                    <svg class="w-6 h-6 text-purple-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                </div>
+                <span class="text-xl font-bold">Mega Facture</span>
+            </div>
+            <p class="text-gray-400">نظام إدارة الفواتير الأكثر موثوقية في المنطقة</p>
+            <p class="text-gray-400 mt-4">&copy; 2025 Mega Facture. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+</body>
+</html>
